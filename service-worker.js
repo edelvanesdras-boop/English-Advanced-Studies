@@ -1,11 +1,14 @@
-const CACHE = 'english-advanced-studies-v11.7-menu-contrast';
-const FILES = ['./', './index.html', './questions.js', './level-test-items.js', './level-test.js', './manifest.webmanifest', './icon.svg',
+const CACHE = 'english-advanced-studies-v12-hub';
+const FILES = ['./', './index.html', './questions.js', './level-test-items.js', './level-test.js', './weekly-summary.js', './practice-media.js', './app-ux.js', './manifest.webmanifest', './icon.svg',
   './fonts/unbounded-latin-700-normal.woff2', './fonts/unbounded-latin-800-normal.woff2',
   './fonts/figtree-latin-500-normal.woff2', './fonts/figtree-latin-600-normal.woff2',
   './fonts/figtree-latin-700-normal.woff2', './fonts/figtree-latin-800-normal.woff2'];
 self.addEventListener('install', event => {
+  // A nova versão espera até o usuário tocar em "Atualizar agora" (mensagem SKIP_WAITING).
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)));
-  self.skipWaiting();
+});
+self.addEventListener('message', event => {
+  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
 });
 self.addEventListener('activate', event => {
   event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))));

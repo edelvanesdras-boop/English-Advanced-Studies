@@ -17,6 +17,7 @@ Sem exercícios, sem lista simples, sem IA.
 ## Outras ideias em aberto
 - Flashcards virando exercícios (lacuna, múltipla escolha, ditado) com o vocabulário cadastrado.
 - Pronúncia por voz nos flashcards e nas questões (voz do aparelho).
-- Meta diária junto da sequência.
+- Bloco "Hoje" no menu com a próxima ação sugerida e "onde parei" em cada módulo.
+- Barra de navegação fixa embaixo no celular.
 - Mais tópicos de gramática, no mesmo formato de 30 questões.
 - Escolher um estilo definitivo e remover os outros do código.

@@ -1,4 +1,36 @@
-# V11.7 — Menu: contraste e estilos
+# V12 — Abas unificadas, Reading e Listening, resumo semanal e mais conforto
+
+**Estrutura**
+- O menu principal passou de 8 para 5 cartões: **Practice & Progress** (Exercises, Level Test e Statistics),
+  **Relevant Topics**, **Vocabulary & Writing** (Vocabulary Bank e Writing Lab), **My English Playlist** e **Settings & Backup**.
+  Dentro de cada área grupada há botões de sub-aba. Os endereços antigos (#level, #stats, #vocabulary, #writing) continuam valendo.
+- Cabeçalho compacto dentro das áreas (o menu principal ficou como era). **Modo foco** durante exercícios, prova e escrita.
+
+**Reading e Listening**
+- Practice Exercises ganhou os tópicos **Reading Comprehension** e **Listening Comprehension** (30 perguntas cada, em 10 textos e 10 áudios).
+  Só múltipla escolha. As perguntas do mesmo texto aparecem juntas. Listening usa a voz do aparelho, com "Slower"
+  e a transcrição liberada depois de responder. Duas lições novas em Explanations & Examples.
+- Level Test: 2 textos e 2 áudios por nível (A2 a C2, sorteados a cada prova), novo tipo **Leitura e escuta** (cerca de 25 perguntas)
+  e prova completa com até 65 perguntas.
+
+**Hábitos e conforto**
+- **Resumo semanal** em Learning Statistics (tempo, dias ativos, questões e acertos, ponto forte, o que rever) com atalho no menu.
+- Meta diária de estudo, tamanho do texto, tela de boas-vindas (só na primeira abertura), comemorações discretas
+  (tema concluído, meta do dia, 7/14/30 dias seguidos), lembrete de backup a cada 14 dias e convites nos estados vazios.
+- Botões com pelo menos 44 px no celular e nenhuma letra abaixo de 12 px.
+- **Desfazer** ao apagar playlist, palavra, texto salvo, rascunho, erro do caderno e flashcard (sem janela de confirmação).
+- **Aviso de nova versão** com o botão "Atualizar agora" (o app só troca de versão quando você confirma).
+
+**Correções**
+- Vazamento de cores na **Calma**: ícones do menu e cartões de Learning Statistics usavam cores de outro estilo.
+  As regras de cor do menu agora valem só para o estilo a que pertencem.
+
+**Arquivos**
+- Novos: `app-ux.js`, `weekly-summary.js`, `practice-media.js`. Alterados: `questions.js` (+60 perguntas e `practiceGroups`),
+  `level-test-items.js`, `level-test.js`, `service-worker.js` (cache `v12-hub`), `index.html` (menu, CSS e pontos de ligação).
+- Backup: inclui o resumo semanal. Backups antigos continuam importando.
+
+## V11.7 — Menu: contraste e estilos
 
 - **Adesivo:** o texto branco nos 8 cartões do menu tinha contraste baixo em 6 deles (de 1,8:1 a 3,0:1; o mínimo recomendado é 4,5:1).
   Agora o texto é escuro (`#0F1235`) nos cartões claros (laranja, verde, amarelo, rosa, azul-claro e mostarda, mínimo 5,98:1)

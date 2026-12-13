@@ -29,6 +29,9 @@ const KEY='englishStudiesLevelTest';
 const CODES=['A1','A2','B1','B2','C1','C2'];
 const SKILL_NAMES={grammar:'Grammar',vocabulary:'Vocabulary',reading:'Reading',listening:'Listening'};
 const PER_LEVEL={quick:3,full:4};      // perguntas por nível em Grammar e Vocabulary
+const modeOf=m=>m==='full'||m==='media'?m:'quick';
+const MODE_LABEL={quick:'Prova rápida',media:'Prova de leitura e escuta',full:'Prova completa'};
+const MODE_SHORT={quick:'Rápida',media:'Leitura e escuta',full:'Completa'};
 const PASS=.6, TOLERATE=.5, MAX_ATTEMPTS=20, MAX_PLAYS=2;
 const CEFR=[
  ['A1','Iniciante','Entende e usa expressões simples do dia a dia.'],
@@ -130,7 +133,7 @@ function clean(raw){
   if(!a||typeof a!=='object')continue;
   const answers=cleanAnswers(a.answers);
   if(!answers.length)continue;
-  out.attempts.push({id:String(a.id||uid()).slice(0,30),at:Number(a.at)||Date.now(),mode:a.mode==='full'?'full':'quick',seconds:Math.max(0,Math.floor(Number(a.seconds))||0),answers,writing:cleanWriting(a.writing)});
+  out.attempts.push({id:String(a.id||uid()).slice(0,30),at:Number(a.at)||Date.now(),mode:modeOf(a.mode),seconds:Math.max(0,Math.floor(Number(a.seconds))||0),answers,writing:cleanWriting(a.writing)});
  }
  out.attempts=out.attempts.slice(-MAX_ATTEMPTS);
  const p=raw.progress;
@@ -140,7 +143,7 @@ function clean(raw){
   const prefixOk=queue.length===p.queue.length&&answers.length<=queue.length&&answers.every((a,i)=>a.id===queue[i]);
   const phase=p.phase==='writing'?'writing':'questions';
   if(prefixOk&&(answers.length<queue.length||phase==='writing')){
-   out.progress={mode:p.mode==='full'?'full':'quick',extras:{writing:!!(p.extras&&p.extras.writing)},queue,answers,seconds:Math.max(0,Math.floor(Number(p.seconds))||0),phase,writing:cleanWriting(p.writing)||{text:'',checks:Array(6).fill(false)},at:Number(p.at)||Date.now()};
+   out.progress={mode:modeOf(p.mode),extras:{writing:!!(p.extras&&p.extras.writing)},queue,answers,seconds:Math.max(0,Math.floor(Number(p.seconds))||0),phase,writing:cleanWriting(p.writing)||{text:'',checks:Array(6).fill(false)},at:Number(p.at)||Date.now()};
   }
  }
  return out;
@@ -271,13 +274,16 @@ function startTimer(){
 }
 function stopTimer(){if(timer){clearInterval(timer);timer=null}}
 function buildQueue(mode,withListening){
- const per=PER_LEVEL[mode], skills=['grammar','vocabulary'];
- if(mode==='full'){skills.push('reading');if(withListening)skills.push('listening')}
+ const per=PER_LEVEL[mode]||PER_LEVEL.quick;
+ let skills;
+ if(mode==='media'){skills=['reading'];if(withListening)skills.push('listening')}
+ else{skills=['grammar','vocabulary'];if(mode==='full'){skills.push('reading');if(withListening)skills.push('listening')}}
  const q=[];
  for(const sk of skills)for(const lvl of CODES.slice(1)){
   const items=levelTestItems.filter(i=>i.skill===sk&&i.level===lvl);
   if(!items.length)continue;
-  if(sk==='reading'||sk==='listening')items.forEach(it=>it.questions.forEach((_,k)=>q.push(`${it.id}.${k}`)));
+  // Reading/Listening: sorteia 1 texto ou áudio por nível (há mais de um por nível, então cada prova varia)
+  if(sk==='reading'||sk==='listening')shuffle(items).slice(0,1).forEach(it=>it.questions.forEach((_,k)=>q.push(`${it.id}.${k}`)));
   else shuffle(items).slice(0,per).forEach(it=>q.push(it.id));
  }
  return q;
@@ -286,10 +292,10 @@ async function start(mode,withWriting){
  const s=S();
  if(s.progress&&!confirm('Você tem uma prova salva. Começar outra vai substituí-la. Continuar?'))return;
  let voiceOk=false;
- if(mode==='full')voiceOk=await canSpeak();
+ if(mode==='full'||mode==='media')voiceOk=await canSpeak();
  s.progress=null; persist();
  run={mode,extras:{writing:mode==='full'&&!!withWriting},queue:buildQueue(mode,voiceOk),answers:[],seconds:0,phase:'questions',plays:{},sel:-1,notes:[],writing:{text:'',checks:Array(6).fill(false)}};
- if(mode==='full'&&!voiceOk)run.notes.push('A parte de Listening foi ignorada: não encontrei voz em inglês neste aparelho.');
+ if((mode==='full'||mode==='media')&&!voiceOk)run.notes.push('A parte de Listening foi ignorada: não encontrei voz em inglês neste aparelho.');
  ui.notice=''; startTimer(); render();
 }
 function resume(){
@@ -334,6 +340,7 @@ function finish(){
  const attempt={id:uid(),at:Date.now(),mode:run.mode,seconds:run.seconds,answers:run.answers.map(a=>({...a})),writing:run.extras.writing?{text:run.writing.text.slice(0,3000),checks:[...run.writing.checks]}:null};
  const s=S(); s.attempts.push(attempt); s.attempts=s.attempts.slice(-MAX_ATTEMPTS); s.progress=null; persist();
  const notes=run.notes; run=null; view={mode:'result',id:attempt.id,notes}; render();
+ if(typeof AppUX!=='undefined')AppUX.celebrate('first-level-test','Primeira prova de nível concluída!');
 }
 
 /* ---------- telas ---------- */
@@ -356,20 +363,22 @@ function estimateCard(){
 }
 function startCard(){
  const s=S(), full=ui.mode==='full';
- const resumeBox=s.progress?`<div class="lt-weak" style="margin-bottom:14px"><li><span><b>Prova salva:</b> ${s.progress.answers.length} respondidas · ${clock(s.progress.seconds)} · ${s.progress.mode==='full'?'Completa':'Rápida'}</span><span><button class="btn" type="button" data-act="resume">Continuar</button> <button class="btn ghost" type="button" data-act="discard">Descartar</button></span></li></div>`:'';
+ const resumeBox=s.progress?`<div class="lt-weak" style="margin-bottom:14px"><li><span><b>Prova salva:</b> ${s.progress.answers.length} respondidas · ${clock(s.progress.seconds)} · ${MODE_SHORT[s.progress.mode]}</span><span><button class="btn" type="button" data-act="resume">Continuar</button> <button class="btn ghost" type="button" data-act="discard">Descartar</button></span></li></div>`:'';
  return `<section class="box" aria-label="Fazer a prova"><h3>📝 Fazer a prova</h3>
  <p class="lt-notice" id="ltNotice" role="status">${esc(ui.notice)}</p>${resumeBox}
  <div class="lt-choices" role="group" aria-label="Tipo de prova">
-  <button type="button" class="qoption" data-act="mode" data-mode="quick" aria-pressed="${!full}"><strong>Rápida</strong><small>Grammar e Vocabulary · cerca de 30 perguntas · 10 a 15 min</small></button>
-  <button type="button" class="qoption" data-act="mode" data-mode="full" aria-pressed="${full}"><strong>Completa</strong><small>Grammar, Vocabulary, Reading e Listening · até 60 perguntas · 25 a 40 min</small></button>
+  <button type="button" class="qoption" data-act="mode" data-mode="quick" aria-pressed="${ui.mode==='quick'}"><strong>Rápida</strong><small>Grammar e Vocabulary · cerca de 30 perguntas · 10 a 15 min</small></button>
+  <button type="button" class="qoption" data-act="mode" data-mode="media" aria-pressed="${ui.mode==='media'}"><strong>Leitura e escuta</strong><small>Reading e Listening · cerca de 25 perguntas · 15 a 20 min</small></button>
+  <button type="button" class="qoption" data-act="mode" data-mode="full" aria-pressed="${ui.mode==='full'}"><strong>Completa</strong><small>Grammar, Vocabulary, Reading e Listening · até 65 perguntas · 30 a 45 min</small></button>
  </div>
- ${full?`<label class="check" style="margin:10px 0"><input type="checkbox" data-act="writing" ${ui.writing?'checked':''}> Incluir Writing (autoavaliação, não entra na nota)</label><p class="note">Listening usa a voz em inglês do seu aparelho. Se não houver uma, essa parte é ignorada.</p>`:''}
+ ${full?`<label class="check" style="margin:10px 0"><input type="checkbox" data-act="writing" ${ui.writing?'checked':''}> Incluir Writing (autoavaliação, não entra na nota)</label>`:''}
+ ${full||ui.mode==='media'?`<p class="note">Listening usa a voz em inglês do seu aparelho. Se não houver uma, essa parte é ignorada.</p>`:''}
  <p class="note">A prova pula os níveis mais altos quando um nível fica claramente fraco, então costuma ter menos perguntas que o máximo. Você pode salvar e continuar depois.</p>
  <div class="lt-actions"><button class="btn" type="button" data-act="start">Iniciar prova</button></div></section>`;
 }
 function historyCard(){
  const a=S().attempts; if(!a.length)return '';
- const rows=a.slice().reverse().slice(0,8).map(x=>{const sm=summarize(x.answers);return `<li><span><b>${sm?sm.code:'?'}</b> · ${new Date(x.at).toLocaleDateString('pt-BR')} · ${x.mode==='full'?'Completa':'Rápida'} · ${clock(x.seconds)}</span><button class="btn ghost" type="button" data-act="open" data-id="${esc(x.id)}">Ver resultado</button></li>`}).join('');
+ const rows=a.slice().reverse().slice(0,8).map(x=>{const sm=summarize(x.answers);return `<li><span><b>${sm?sm.code:'?'}</b> · ${new Date(x.at).toLocaleDateString('pt-BR')} · ${MODE_SHORT[x.mode]} · ${clock(x.seconds)}</span><button class="btn ghost" type="button" data-act="open" data-id="${esc(x.id)}">Ver resultado</button></li>`}).join('');
  return `<section class="box lt-full" aria-label="Histórico"><h3>🗂️ Histórico de provas</h3><ul class="lt-hist">${rows}</ul><div class="lt-actions"><button class="btn bad" type="button" data-act="reset">Apagar histórico</button></div></section>`;
 }
 function cefrCard(){
@@ -415,7 +424,7 @@ function renderResult(root){
  const att=S().attempts.find(a=>a.id===view.id);
  if(!att){view={mode:'home',id:null};return renderHome(root)}
  const sm=summarize(att.answers), pr=practiceEstimate(), e=estimate();
- const head=`<section class="box lt-full"><h3>🏁 Resultado da prova</h3><div class="lt-row"><div class="lt-code">${sm.code}</div><div><strong>${sm.between?`Entre ${sm.between[0]} e ${sm.between[1]}`:'Nível '+sm.code}</strong><p class="note" style="margin:4px 0 0">${sm.correct} de ${sm.total} corretas · ${clock(att.seconds)} · ${att.mode==='full'?'Prova completa':'Prova rápida'}</p></div></div>
+ const head=`<section class="box lt-full"><h3>🏁 Resultado da prova</h3><div class="lt-row"><div class="lt-code">${sm.code}</div><div><strong>${sm.between?`Entre ${sm.between[0]} e ${sm.between[1]}`:'Nível '+sm.code}</strong><p class="note" style="margin:4px 0 0">${sm.correct} de ${sm.total} corretas · ${clock(att.seconds)} · ${MODE_LABEL[att.mode]}</p></div></div>
   ${(view.notes||[]).map(x=>`<p class="note">${esc(x)}</p>`).join('')}
   <p class="note">${e.code?`Estimativa atual (prova + exercícios): <b>${e.code}</b> · confiança ${e.conf}. ${esc(e.note)}`:''}</p>
   <p class="note">Resultado indicativo, baseado em perguntas deste app. Não é um teste oficial.</p></section>`;
@@ -430,6 +439,7 @@ function renderResult(root){
 }
 function render(){
  const root=rootEl(); if(!root)return;
+ if(typeof AppUX!=='undefined')AppUX.focus('level',!!run);
  if(!root.dataset.ready){root.dataset.ready='1';bind(root)}
  if(run)renderRun(root);
  else if(view.mode==='result')renderResult(root);

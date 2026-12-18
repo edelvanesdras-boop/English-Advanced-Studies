@@ -126,3 +126,8 @@ NOVIDADES (v12):
 - Quando houver versão nova, aparece "Atualizar agora" (o app só atualiza quando você tocar).
 - Arquivos novos: app-ux.js (experiência de uso), weekly-summary.js (resumo semanal) e practice-media.js
   (Reading/Listening nos exercícios). Cada um tem no topo a lista dos pontos de ligação com o index.html.
+
+NOVIDADES (v12.1):
+- 520 exercícios: +10 por tópico de gramática, mais Reading e Listening e o novo tópico "Vocabulary in Context".
+- As questões antigas de gramática ganharam exemplos novos. Seu progresso por questão foi mantido.
+- Itens salvos no Caderno de Erros continuam mostrando o exemplo antigo (é o que você respondeu na época).

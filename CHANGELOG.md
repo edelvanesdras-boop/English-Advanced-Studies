@@ -1,3 +1,15 @@
+# V12.1 — Mais questões e exemplos renovados
+
+- **Questões novas:** +10 em cada um dos 10 tópicos de gramática (cada tópico passou de 30 para 40, mantendo a mistura de níveis),
+  +5 textos de Reading e +5 áudios de Listening (cada um agora tem 45 perguntas) e o tópico novo **Vocabulary in Context**
+  (30 perguntas, de easy a hard) com uma lição própria em Explanations & Examples. O banco passou de 360 para 520 exercícios.
+- **Exemplos renovados:** as 300 questões de gramática que já existiam ganharam novos exemplos (outros contextos, pessoas, lugares e objetos).
+  A gramática testada, o nível, a posição da resposta certa e as respostas aceitas no modo Written continuam iguais, então seu
+  histórico e seu progresso por questão seguem valendo. Dez questões de frase completa (voz passiva, reported speech e uma de
+  pronomes relativos) tiveram também as alternativas reescritas, para acompanhar o novo exemplo.
+- Explicações que citavam o exemplo antigo foram atualizadas.
+- Cache do app: `v12.1-questions` (o aviso "Atualizar agora" aparece na primeira abertura).
+
 # V12 — Abas unificadas, Reading e Listening, resumo semanal e mais conforto
 
 **Estrutura**

@@ -1,3 +1,18 @@
+# V12.2 — Voz do Listening e salvar palavras de qualquer lugar
+
+- **Voz do Listening (Settings > Voz do Listening):** escolha entre sotaque britânico, americano ou automático, escolha uma voz
+  específica entre as do aparelho e ajuste a velocidade (lenta, normal, rápida). Vale para o Listening dos exercícios e da prova de nível.
+  O botão "Slower" continua existindo. Se o aparelho não tiver o sotaque escolhido, o app usa o outro e avisa.
+- **Salvar palavra de qualquer lugar:** selecione uma palavra ou expressão (até 6 palavras) em qualquer texto do app (Reading, transcrição,
+  lições, tópicos, seu próprio texto no Writing Lab) e toque em "＋ Vocabulary Bank". A palavra e a frase em que ela aparece já vêm preenchidas.
+  O significado é opcional (dá para salvar agora e completar depois em Edit). Palavra repetida não duplica. Há "Desfazer".
+- **Colar:** botão "Salvar o que copiei" no Vocabulary Bank e botão "Colar" na janela de salvar.
+- **Compartilhar de outros apps (Android, com o app instalado):** Compartilhar > English Advanced Studies abre a janela de salvar com o texto.
+  Para isso o app ganhou `share_target` no manifesto e ícones PNG (192 e 512). No iPhone o Safari não oferece essa função: use copiar e "Salvar o que copiei".
+- Entradas sem significado aparecem com "Sem significado ainda" e podem virar flashcard.
+- O service worker ignora o `?text=` do compartilhamento (funciona offline). Cache: `v12.2-voz-palavras`.
+- Novos arquivos: `voice-prefs.js`, `word-capture.js`, `icon-192.png`, `icon-512.png`.
+
 # V12.1 — Mais questões e exemplos renovados
 
 - **Questões novas:** +10 em cada um dos 10 tópicos de gramática (cada tópico passou de 30 para 40, mantendo a mistura de níveis),

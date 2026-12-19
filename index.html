@@ -1292,6 +1292,8 @@ dialog#review{border:var(--bw) solid var(--edge);border-radius:var(--rad);box-sh
 <script src="level-test.js"></script>
 <script src="weekly-summary.js"></script>
 <script src="practice-media.js"></script>
+<script src="voice-prefs.js"></script>
+<script src="word-capture.js"></script>
 <script src="app-ux.js"></script>
 <script>
 const topics = [
@@ -2452,7 +2454,7 @@ function renderVocabulary(){
  document.getElementById('vocabCards').textContent=vocabulary.filter(v=>cards.some(c=>c.id==='vocab-'+v.id)).length;
  document.getElementById('vocabList').innerHTML=list.length?list.slice().reverse().map(v=>{
   const topic=v.topic?topicById(v.topic):null, linked=cards.some(c=>c.id==='vocab-'+v.id);
-  return `<article class="vocab-item" data-vocab-id="${esc(v.id)}"><div class="vocab-top"><div><div class="vocab-word">${esc(v.word)}</div><div class="vocab-meta"><span class="eas-chip accent">${esc(v.level)}</span><span class="eas-chip">${esc(v.category)}</span>${topic?`<span class="eas-chip">${esc(topic.icon+' '+topic.title)}</span>`:'<span class="eas-chip">General</span>'}</div></div></div><div class="vocab-meaning">${esc(v.meaning)}</div>${v.example?`<div class="vocab-example">“${esc(v.example)}”</div>`:''}<div class="vocab-actions"><button class="btn ghost" type="button" data-vocab-edit="${esc(v.id)}">Edit</button><button class="btn ghost" type="button" data-vocab-card="${esc(v.id)}">${linked?'✓ In flashcards':'＋ Add to flashcards'}</button><button class="btn ghost" type="button" data-vocab-delete="${esc(v.id)}">Delete</button></div></article>`;
+  return `<article class="vocab-item" data-vocab-id="${esc(v.id)}"><div class="vocab-top"><div><div class="vocab-word">${esc(v.word)}</div><div class="vocab-meta"><span class="eas-chip accent">${esc(v.level)}</span><span class="eas-chip">${esc(v.category)}</span>${topic?`<span class="eas-chip">${esc(topic.icon+' '+topic.title)}</span>`:'<span class="eas-chip">General</span>'}</div></div></div><div class="vocab-meaning">${v.meaning?esc(v.meaning):'<span class="eas-muted">Sem significado ainda. Toque em Edit para completar.</span>'}</div>${v.example?`<div class="vocab-example">“${esc(v.example)}”</div>`:''}<div class="vocab-actions"><button class="btn ghost" type="button" data-vocab-edit="${esc(v.id)}">Edit</button><button class="btn ghost" type="button" data-vocab-card="${esc(v.id)}">${linked?'✓ In flashcards':'＋ Add to flashcards'}</button><button class="btn ghost" type="button" data-vocab-delete="${esc(v.id)}">Delete</button></div></article>`;
  }).join(''):(vocabulary.length?'<div class="eas-empty">No vocabulary entries match your search yet.</div>':'<div class="ux-empty"><strong>Salve sua primeira palavra</strong><p>Palavras e expressões que você quer lembrar ficam aqui. Comece com uma só: leva 20 segundos.</p><button class="btn" type="button" data-ux-go="vocab">Adicionar uma palavra</button></div>');
 }
 document.getElementById('vocabForm').addEventListener('submit',e=>{
@@ -2470,7 +2472,7 @@ document.getElementById('vocabList').addEventListener('click',e=>{
  if(e.target.dataset.vocabDelete){const _vi=vocabulary.findIndex(x=>x.id===id),_card=cards.find(c=>c.id==='vocab-'+id);vocabulary=vocabulary.filter(x=>x.id!==id);cards=cards.filter(c=>c.id!=='vocab-'+id);saveVocabulary();store.set(KEYS.cards,cards);renderVocabulary();AppUX.undo(`“${v.word}” removida.`,()=>{vocabulary.splice(Math.min(_vi,vocabulary.length),0,v);if(_card)cards.push(_card);saveVocabulary();store.set(KEYS.cards,cards);renderVocabulary()});return}
  if(e.target.dataset.vocabCard){
   const existing=cards.find(c=>c.id==='vocab-'+id);if(existing){startReview();return}
-  cards.push({id:'vocab-'+id,topic:v.topic||0,front:v.word,back:v.example?`${v.meaning} — ${v.example}`:v.meaning,box:0,due:0});store.set(KEYS.cards,cards);renderVocabulary();return;
+  cards.push({id:'vocab-'+id,topic:v.topic||0,front:v.word,back:[v.meaning,v.example].filter(Boolean).join(' — ')||'(sem significado ainda)',box:0,due:0});store.set(KEYS.cards,cards);renderVocabulary();return;
  }
 });
 

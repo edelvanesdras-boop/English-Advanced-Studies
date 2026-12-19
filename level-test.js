@@ -248,6 +248,7 @@ function canSpeak(){
 }
 function speak(group){
  if(!synthOk())return;
+ if(typeof VoicePrefs!=='undefined'){VoicePrefs.speak(group.script,{rate:group.rate||0.95});return}   // sotaque, voz e velocidade vêm de Settings
  speechSynthesis.cancel();
  const u=new SpeechSynthesisUtterance(group.script), v=voice();
  if(v)u.voice=v;

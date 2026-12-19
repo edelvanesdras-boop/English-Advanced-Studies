@@ -38,6 +38,7 @@ function voice(){
 let slow=false;
 function speak(g){
  if(!synthOk())return false;
+ if(typeof VoicePrefs!=='undefined')return VoicePrefs.speak(g.text,{rate:g.rate||0.95,slow}).hasVoice;   // sotaque, voz e velocidade vêm de Settings
  const v=voice();
  speechSynthesis.cancel();
  const u=new SpeechSynthesisUtterance(g.text);
@@ -68,6 +69,7 @@ document.addEventListener('click',e=>{
  if(act==='play'){
   const q=typeof practiceSession!=='undefined'?practiceSession[practiceIndex]:null, g=groupOf(q); if(!g)return;
   const ok=speak(g), note=document.getElementById('pmNote');
+  if(ok&&note&&typeof VoicePrefs!=='undefined')note.textContent=VoicePrefs.describe()+' Para mudar, abra Settings.';
   if(!ok){
    const t=document.getElementById('pmTranscript'); if(t){t.hidden=false;t.open=true}
    if(note)note.textContent='Não encontrei uma voz em inglês neste aparelho. Use a transcrição.';

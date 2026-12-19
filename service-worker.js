@@ -1,5 +1,5 @@
-const CACHE = 'english-advanced-studies-v12.1-questions';
-const FILES = ['./', './index.html', './questions.js', './level-test-items.js', './level-test.js', './weekly-summary.js', './practice-media.js', './app-ux.js', './manifest.webmanifest', './icon.svg',
+const CACHE = 'english-advanced-studies-v12.2-voz-palavras';
+const FILES = ['./', './index.html', './questions.js', './level-test-items.js', './level-test.js', './weekly-summary.js', './practice-media.js', './app-ux.js', './voice-prefs.js', './word-capture.js', './icon-192.png', './icon-512.png', './manifest.webmanifest', './icon.svg',
   './fonts/unbounded-latin-700-normal.woff2', './fonts/unbounded-latin-800-normal.woff2',
   './fonts/figtree-latin-500-normal.woff2', './fonts/figtree-latin-600-normal.woff2',
   './fonts/figtree-latin-700-normal.woff2', './fonts/figtree-latin-800-normal.woff2'];
@@ -19,7 +19,7 @@ self.addEventListener('fetch', event => {
   if (req.method !== 'GET') return;
   // Buscas (iTunes/YouTube) e imagens externas passam direto pela rede.
   if (new URL(req.url).origin !== self.location.origin) return;
-  event.respondWith(caches.match(req).then(cached => cached || fetch(req).then(response => {
+  event.respondWith(caches.match(req, { ignoreSearch: true }).then(cached => cached || fetch(req).then(response => {
     const copy = response.clone();
     caches.open(CACHE).then(cache => cache.put(req, copy));
     return response;

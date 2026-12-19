@@ -250,6 +250,8 @@ function afterVisit(){
 function init(){
  if(!get(K.first,null))put(K.first,new Date().toISOString());
  applyFont(); buildSubtabs(); buildSettingsBox(); bindWritingFocus();
+ if(typeof VoicePrefs!=='undefined')VoicePrefs.init();
+ if(typeof WordCapture!=='undefined')WordCapture.init();
  onRoute(document.documentElement.dataset.view||'home');
  afterVisit(); checkGoal();
  setInterval(()=>{checkGoal();if(!$('view-home').hidden)renderGoalLine()},5000);

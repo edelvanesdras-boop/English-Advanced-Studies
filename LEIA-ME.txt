@@ -142,6 +142,9 @@ NOVIDADES (v12.2):
 - Arquivos novos: voice-prefs.js e word-capture.js (cada um com a lista dos pontos de ligação no topo).
 
 NOVIDADES (v12.3):
-- Compartilhar uma palavra de outro app (Android) agora salva na hora e tenta voltar sozinho ao que você estava lendo.
-  Se o app não fechar sozinho, use o gesto de voltar do celular (volta direto ao app anterior) ou os apps recentes.
+- Compartilhar uma palavra de outro app (Android) agora salva na hora e mostra só uma confirmação.
+  Para continuar lendo, use o gesto (ou botão) de voltar do celular: ele volta direto ao app anterior. O app não se fecha sozinho.
 - Settings > "Salvar palavras de outros apps": "Salvar direto" (padrão) ou "Perguntar antes".
+
+NOVIDADES (v12.4):
+- Removido o fechamento automático depois de compartilhar (em alguns celulares fechava também o app de origem).

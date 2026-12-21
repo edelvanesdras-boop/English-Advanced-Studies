@@ -1,4 +1,12 @@
-# V12.3 — Compartilhar sem atrapalhar a leitura
+# V12.4 — Compartilhar sem fechar nada
+
+- **Removido o fechamento automático** que a V12.3 tentava depois de salvar: em alguns celulares ele fechava também o app de origem.
+  Agora a confirmação ("resilient salva") fica na tela até você usar o gesto (ou botão) de voltar do celular, que leva direto ao app anterior
+  porque o modo compartilhar não cria entradas no histórico. Há "Desfazer" e "Abrir o app" na confirmação.
+- Cancelar a janela de salvar mostra "Nada foi salvo" e a mesma instrução de voltar.
+- Cache: `v12.4-sem-fechamento-automatico`.
+
+## V12.3 — Compartilhar sem atrapalhar a leitura (o fechamento automático foi removido na V12.4)
 
 - **Modo compartilhar:** ao receber uma palavra de outro app (Android), o English Advanced Studies mostra só uma confirmação
   ("resilient" salva), sem mostrar o menu nem trocar de tela, e **não cria entradas no histórico**. Assim o gesto de voltar do Android

@@ -140,3 +140,8 @@ NOVIDADES (v12.2):
 - Vocabulary Bank > "Salvar o que copiei": usa o que você copiou em outro app (o navegador pode pedir permissão para colar).
 - Android com o app instalado: Compartilhar > English Advanced Studies. Se a opção não aparecer, remova o app da tela inicial e instale de novo.
 - Arquivos novos: voice-prefs.js e word-capture.js (cada um com a lista dos pontos de ligação no topo).
+
+NOVIDADES (v12.3):
+- Compartilhar uma palavra de outro app (Android) agora salva na hora e tenta voltar sozinho ao que você estava lendo.
+  Se o app não fechar sozinho, use o gesto de voltar do celular (volta direto ao app anterior) ou os apps recentes.
+- Settings > "Salvar palavras de outros apps": "Salvar direto" (padrão) ou "Perguntar antes".

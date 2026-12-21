@@ -255,7 +255,7 @@ function init(){
  onRoute(document.documentElement.dataset.view||'home');
  afterVisit(); checkGoal();
  setInterval(()=>{checkGoal();if(!$('view-home').hidden)renderGoalLine()},5000);
- setTimeout(()=>welcome(false),600);
+ setTimeout(()=>{if(!document.documentElement.hasAttribute('data-share'))welcome(false)},600);
 }
 return {toast,undo,celebrate,focus,onRoute,init,registerSW,renderBanners,welcome,buildSubtabs};
 })();

@@ -1,3 +1,15 @@
+# V12.3 — Compartilhar sem atrapalhar a leitura
+
+- **Modo compartilhar:** ao receber uma palavra de outro app (Android), o English Advanced Studies mostra só uma confirmação
+  ("resilient" salva), sem mostrar o menu nem trocar de tela, e **não cria entradas no histórico**. Assim o gesto de voltar do Android
+  leva direto ao app anterior (por exemplo, o TED), em um único passo.
+- **Salvar direto (padrão):** a palavra é salva na hora e o app tenta se fechar sozinho depois de ~1 segundo. Se o celular não permitir,
+  aparece "Voltar", "Abrir o app" e a instrução de como voltar (gesto, botão ou apps recentes). "Desfazer" está na própria confirmação.
+- **Perguntar antes:** em Settings > "Salvar palavras de outros apps" dá para escolher abrir a janela (com significado e frase) antes de salvar.
+  Frases compartilhadas sempre abrem a janela.
+- Nada de boas-vindas ou avisos aparecem por cima durante o compartilhamento.
+- Cache: `v12.3-compartilhar-rapido`.
+
 # V12.2 — Voz do Listening e salvar palavras de qualquer lugar
 
 - **Voz do Listening (Settings > Voz do Listening):** escolha entre sotaque britânico, americano ou automático, escolha uma voz
@@ -12,6 +24,7 @@
 - Entradas sem significado aparecem com "Sem significado ainda" e podem virar flashcard.
 - O service worker ignora o `?text=` do compartilhamento (funciona offline). Cache: `v12.2-voz-palavras`.
 - Novos arquivos: `voice-prefs.js`, `word-capture.js`, `icon-192.png`, `icon-512.png`.
+- Correção: ao receber um texto pelo Compartilhar, o app agora abre mesmo a tela do Vocabulary Bank (antes a janela abria sobre a tela inicial).
 
 # V12.1 — Mais questões e exemplos renovados
 
